@@ -15,4 +15,10 @@
 - Changed Android package id to `io.github.bestowl.flutter_lame`
 - example: apply Android plugin declaratively
 - example: update dependencies
-- Update SDK constraint to `>=2.18.0 <4.0.0` 
+- Update SDK constraint to `>=2.18.0 <4.0.0`
+
+## 1.0.4
+- Add Android 16 KB page-size support: align the `libmp3lame.so` ELF segments
+  to 16 KB at link time (`-Wl,-z,max-page-size=16384`) so the native library
+  loads on Android 15+ devices/emulators that use a 16 KB memory page size.
+  The library name is unchanged, so `dart_lame`'s FFI loader still resolves it.
